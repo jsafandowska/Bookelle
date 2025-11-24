@@ -1,0 +1,58 @@
+spring:
+
+  servlet:
+    multipart:
+      max-file-size: 2GB
+      max-request-size: 2GB
+
+  datasource:
+    url: jdbc:mysql://mysql:3306/bookelle
+    username: root
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  kafka:
+    bootstrap-servers: kafka:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: bookelle
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+  liquibase:
+    change-log: classpath:liquibase-master.xml
+
+user:
+  lock:
+    duration:
+      minutes: 10
+
+async:
+  people-import:
+    core-pool-size: 1
+    max-pool-size: 1
+    queue-capacity: 100
+    thread-name-prefix: PeopleImport-
+
+import:
+  max:
+    active: 10
+
+logging:
+  level:
+    com.bookelle.config: DEBUG
+
+
+

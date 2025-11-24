@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+           http://www.liquibase.org/xml/ns/dbchangelog
+           http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet id="001-create-clinic" author="you">
+        <createTable tableName="clinic">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="pk_clinic"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="address" type="VARCHAR(255)"/>
+            <column name="phone_number" type="VARCHAR(255)"/>
+            <column name="email" type="VARCHAR(255)"/>
+            <column name="website_url" type="VARCHAR(255)"/>
+            <column name="description" type="VARCHAR(1000)"/>
+            <column name="nip" type="VARCHAR(255)"/>
+            <column name="city" type="VARCHAR(255)"/>
+            <column name="latitude" type="DOUBLE"/>
+            <column name="longitude" type="DOUBLE"/>
+            <column name="accepts_online_reservations" type="BOOLEAN" defaultValueBoolean="false">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="002-create-person" author="you">
+        <createTable tableName="person">
+            <column name="type" type="VARCHAR(31)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="id" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="pk_person"/>
+            </column>
+            <column name="date_of_birth" type="DATE"/>
+            <column name="email" type="VARCHAR(255)"/>
+            <column name="first_name" type="VARCHAR(255)"/>
+            <column name="last_name" type="VARCHAR(255)"/>
+            <column name="phone_number" type="VARCHAR(255)"/>
+            <column name="version" type="BIGINT"/>
+            <column name="role" type="VARCHAR(255)"/>
+            <column name="clinic_id" type="BIGINT"/>
+        </createTable>
+
+        <addUniqueConstraint tableName="person" columnNames="email"
+                             constraintName="uk_person_email"/>
+        <addUniqueConstraint tableName="person" columnNames="phone_number"
+                             constraintName="uk_person_phone"/>
+
+        <addForeignKeyConstraint baseTableName="person" baseColumnNames="clinic_id"
+                                 constraintName="fk_person_clinic"
+                                 referencedTableName="clinic" referencedColumnNames="id"
+                                 deferrable="false" initiallyDeferred="false" onDelete="RESTRICT"/>
+    </changeSet>
+    <changeSet id="003-create-service-type" author="you">
+        <createTable tableName="service_type">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="pk_service_type"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="VARCHAR(1000)"/>
+            <column name="price" type="NUMERIC(38,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="duration_minutes" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="clinic_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="service_type" baseColumnNames="clinic_id"
+                                 constraintName="fk_service_type_clinic"
+                                 referencedTableName="clinic" referencedColumnNames="id"
+                                 onDelete="RESTRICT"/>
+    </changeSet>
+    <changeSet id="004-create-user-account" author="you">
+        <createTable tableName="user_account">
+            <column name="id" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="pk_user_account"/>
+            </column>
+            <column name="username" type="VARCHAR(255)"/>
+            <column name="password" type="VARCHAR(255)"/>
+            <column name="user_role" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="login_attempts" type="INT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            <column name="first_failed_login_time" type="TIMESTAMP"/>
+            <column name="lockout_until" type="TIMESTAMP"/>
+            <column name="employee_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addUniqueConstraint tableName="user_account" columnNames="username"
+                             constraintName="uk_user_account_username"/>
+
+        <addUniqueConstraint tableName="user_account" columnNames="employee_id"
+                             constraintName="uk_user_account_employee"/>
+
+        <addForeignKeyConstraint baseTableName="user_account" baseColumnNames="employee_id"
+                                 constraintName="fk_user_account_employee"
+                                 referencedTableName="person" referencedColumnNames="id"
+                                 onDelete="RESTRICT"/>
+    </changeSet>
+
+    <changeSet id="005-create-appointment" author="you">
+        <createTable tableName="appointment">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="pk_appointment"/>
+            </column>
+            <column name="date" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="time" type="TIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+            <column name="clinic_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="employee_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="client_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="service_type_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="appointment" baseColumnNames="clinic_id"
+                                 constraintName="fk_appointment_clinic"
+                                 referencedTableName="clinic" referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="appointment" baseColumnNames="employee_id"
+                                 constraintName="fk_appointment_employee"
+                                 referencedTableName="person" referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="appointment" baseColumnNames="client_id"
+                                 constraintName="fk_appointment_client"
+                                 referencedTableName="person" referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="appointment" baseColumnNames="service_type_id"
+                                 constraintName="fk_appointment_service_type"
+                                 referencedTableName="service_type" referencedColumnNames="id"/>
+    </changeSet>
+
+    <changeSet id="006-create-feedback" author="you">
+        <createTable tableName="feedback">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="pk_feedback"/>
+            </column>
+            <column name="content" type="VARCHAR(1000)"/>
+            <column name="rating" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="appointment_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="author_id" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP"/>
+        </createTable>
+
+
+        <addForeignKeyConstraint baseTableName="feedback" baseColumnNames="appointment_id"
+                                 constraintName="fk_feedback_appointment"
+                                 referencedTableName="appointment" referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="feedback" baseColumnNames="author_id"
+                                 constraintName="fk_feedback_author"
+                                 referencedTableName="person" referencedColumnNames="id"/>
+    </changeSet>
+    <changeSet id="007-create-import-status" author="you">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="import_status"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="import_status">
+            <column name="id" type="INT" autoIncrement="true">
+                <constraints primaryKey="true" primaryKeyName="pk_import_status"/>
+            </column>
+            <column name="submit_date" type="TIMESTAMP"/>
+            <column name="start_date" type="TIMESTAMP"/>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="finish_date" type="TIMESTAMP"/>
+            <column name="failed_reason" type="VARCHAR(2000)"/>
+            <column name="file_name" type="VARCHAR(255)"/>
+            <column name="processed" type="INT" defaultValueNumeric="0"/>
+            <column name="processed_rows" type="BIGINT" defaultValueNumeric="0"/>
+        </createTable>
+
+        <createIndex tableName="import_status" indexName="idx_import_status_file_name">
+            <column name="file_name"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+
+    <changeSet id="201-insert-clinics" author="you">
+        <insert tableName="clinic">
+            <column name="name" value="Salon Bella"/>
+            <column name="address" value="ul. Kwiatowa 10, Warszawa"/>
+            <column name="phone_number" value="600111222"/>
+            <column name="email" value="kontakt@bellasalon.pl"/>
+            <column name="website_url" value="https://bellasalon.pl"/>
+            <column name="description" value="Ekskluzywny salon urody w centrum Warszawy."/>
+            <column name="nip" value="1111111111"/>
+            <column name="city" value="Warszawa"/>
+            <column name="latitude" valueNumeric="52.2297"/>
+            <column name="longitude" valueNumeric="21.0122"/>
+            <column name="accepts_online_reservations" valueBoolean="true"/>
+        </insert>
+
+        <insert tableName="clinic">
+            <column name="name" value="Studio Glamour"/>
+            <column name="address" value="ul. Leśna 4, Kraków"/>
+            <column name="phone_number" value="600222333"/>
+            <column name="email" value="kontakt@glamour.pl"/>
+            <column name="website_url" value="https://glamourstudio.pl"/>
+            <column name="description" value="Nowoczesne studio fryzjersko–kosmetyczne."/>
+            <column name="nip" value="2222222222"/>
+            <column name="city" value="Kraków"/>
+            <column name="latitude" valueNumeric="50.0647"/>
+            <column name="longitude" valueNumeric="19.9450"/>
+            <column name="accepts_online_reservations" valueBoolean="true"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="202-insert-services" author="you">
+        <insert tableName="service_type">
+            <column name="name" value="Strzyżenie damskie"/>
+            <column name="description" value="Profesjonalne strzyżenie damskie."/>
+            <column name="price" valueNumeric="150.00"/>
+            <column name="duration_minutes" valueNumeric="45"/>
+            <column name="clinic_id" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="service_type">
+            <column name="name" value="Manicure hybrydowy"/>
+            <column name="description" value="Stylizacja paznokci hybrydowych."/>
+            <column name="price" valueNumeric="120.00"/>
+            <column name="duration_minutes" valueNumeric="60"/>
+            <column name="clinic_id" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="service_type">
+            <column name="name" value="Strzyżenie męskie"/>
+            <column name="description" value="Nowoczesne strzyżenie męskie."/>
+            <column name="price" valueNumeric="90.00"/>
+            <column name="duration_minutes" valueNumeric="30"/>
+            <column name="clinic_id" valueNumeric="2"/>
+        </insert>
+
+        <insert tableName="service_type">
+            <column name="name" value="Masaż relaksacyjny"/>
+            <column name="description" value="60-minutowy masaż relaksacyjny całego ciała."/>
+            <column name="price" valueNumeric="180.00"/>
+            <column name="duration_minutes" valueNumeric="60"/>
+            <column name="clinic_id" valueNumeric="2"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="203-insert-employees" author="you">
+
+        <insert tableName="person">
+            <column name="type" value="employee"/>
+            <column name="first_name" value="Anna"/>
+            <column name="last_name" value="Nowak"/>
+            <column name="date_of_birth" valueDate="1990-06-10"/>
+            <column name="email" value="anna@bella.pl"/>
+            <column name="phone_number" value="510000001"/>
+            <column name="role" value="EMPLOYEE"/>
+            <column name="clinic_id" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="person">
+            <column name="type" value="employee"/>
+            <column name="first_name" value="Karolina"/>
+            <column name="last_name" value="Wójcik"/>
+            <column name="date_of_birth" valueDate="1988-09-21"/>
+            <column name="email" value="karolina@bella.pl"/>
+            <column name="phone_number" value="510000002"/>
+            <column name="role" value="EMPLOYEE"/>
+            <column name="clinic_id" valueNumeric="1"/>
+        </insert>
+
+        <insert tableName="person">
+            <column name="type" value="employee"/>
+            <column name="first_name" value="Marek"/>
+            <column name="last_name" value="Zieliński"/>
+            <column name="date_of_birth" valueDate="1985-02-12"/>
+            <column name="email" value="marek@glamour.pl"/>
+            <column name="phone_number" value="510000003"/>
+            <column name="role" value="EMPLOYEE"/>
+            <column name="clinic_id" valueNumeric="2"/>
+        </insert>
+
+        <insert tableName="person">
+            <column name="type" value="employee"/>
+            <column name="first_name" value="Olga"/>
+            <column name="last_name" value="Maj"/>
+            <column name="date_of_birth" valueDate="1994-04-25"/>
+            <column name="email" value="olga@glamour.pl"/>
+            <column name="phone_number" value="510000004"/>
+            <column name="role" value="EMPLOYEE"/>
+            <column name="clinic_id" valueNumeric="2"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="204-insert-clients" author="you">
+
+        <insert tableName="person">
+            <column name="type" value="client"/>
+            <column name="first_name" value="Julia"/>
+            <column name="last_name" value="Pawlak"/>
+            <column name="date_of_birth" valueDate="1995-03-24"/>
+            <column name="email" value="julia.client@example.com"/>
+            <column name="phone_number" value="530000001"/>
+        </insert>
+
+        <insert tableName="person">
+            <column name="type" value="client"/>
+            <column name="first_name" value="Monika"/>
+            <column name="last_name" value="Kamińska"/>
+            <column name="date_of_birth" valueDate="1991-12-10"/>
+            <column name="email" value="monika@example.com"/>
+            <column name="phone_number" value="530000002"/>
+        </insert>
+
+        <insert tableName="person">
+            <column name="type" value="client"/>
+            <column name="first_name" value="Paweł"/>
+            <column name="last_name" value="Lewandowski"/>
+            <column name="date_of_birth" valueDate="1989-08-05"/>
+            <column name="email" value="pawel@example.com"/>
+            <column name="phone_number" value="530000003"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="205-insert-user-accounts" author="you">
+
+        <sql>
+            INSERT INTO user_account (username, password, user_role, login_attempts, employee_id)
+            SELECT 'anowak', '$2a$10$btMFD3xzWKbBWyUfYaPkyeO3reqwC9ENvEL8L5BL6GrzjPtt8fV2S', 'EMPLOYEE', 0, p.id
+            FROM person p WHERE p.email='anna@bella.pl';
+        </sql>
+
+        <sql>
+            INSERT INTO user_account (username, password, user_role, login_attempts, employee_id)
+            SELECT 'karolina', '$2a$10$btMFD3xzWKbBWyUfYaPkyeO3reqwC9ENvEL8L5BL6GrzjPtt8fV2S', 'EMPLOYEE', 0, p.id
+            FROM person p WHERE p.email='karolina@bella.pl';
+        </sql>
+
+        <sql>
+            INSERT INTO user_account (username, password, user_role, login_attempts, employee_id)
+            SELECT 'marek', '$2a$10$btMFD3xzWKbBWyUfYaPkyeO3reqwC9ENvEL8L5BL6GrzjPtt8fV2S', 'EMPLOYEE', 0, p.id
+            FROM person p WHERE p.email='marek@glamour.pl';
+        </sql>
+
+        <sql>
+            INSERT INTO user_account (username, password, user_role, login_attempts, employee_id)
+            SELECT 'olga', '$2a$10$btMFD3xzWKbBWyUfYaPkyeO3reqwC9ENvEL8L5BL6GrzjPtt8fV2S', 'EMPLOYEE', 0, p.id
+            FROM person p WHERE p.email='olga@glamour.pl';
+        </sql>
+
+
+        <insert tableName="person">
+            <column name="type" value="employee"/>
+            <column name="first_name" value="Admin"/>
+            <column name="last_name" value="System"/>
+            <column name="date_of_birth" valueDate="1980-01-01"/>
+            <column name="email" value="admin.admin@example.com"/>
+            <column name="phone_number" value="500000000"/>
+            <column name="role" value="ADMIN"/>
+        </insert>
+
+        <sql>
+            INSERT INTO user_account (username, password, user_role, login_attempts, employee_id)
+            SELECT 'admin', '$2a$10$btMFD3xzWKbBWyUfYaPkyeO3reqwC9ENvEL8L5BL6GrzjPtt8fV2S', 'ADMIN', 0, p.id
+            FROM person p WHERE p.email='admin.admin@example.com';
+        </sql>
+
+    </changeSet>
+</databaseChangeLog>
