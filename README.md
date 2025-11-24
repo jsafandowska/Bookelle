@@ -1,4 +1,5 @@
-📌 README.md — Bookelle Appointment & Feedback Platform
+Bookelle Appointment & Feedback Platform
+
 📖 Overview
 
 Bookelle is a complete backend platform for managing beauty & clinic appointments, employees, customers and feedback.
@@ -30,6 +31,7 @@ Liquibase for DB migrations
 
 
 🧱 Domain Modules
+
 1️⃣ Person / Import Module
 
 CSV import using asynchronous executor.
@@ -56,9 +58,9 @@ Two Elasticsearch indices: appointments (current state) | appointments-history (
 
 Key classes: AppointmentService | ElasticsearchIndexer | AppointmentEvent record
 
-<img width="1912" height="875" alt="Zrzut ekranu 2025-11-22 131331" src="https://github.com/user-attachments/assets/874de552-db4d-4507-861f-5a4b215cfc4a" />
-<img width="1897" height="695" alt="Zrzut ekranu 2025-11-22 131249" src="https://github.com/user-attachments/assets/8e637ee3-122d-422d-898a-661f50e5e587" />
-<img width="1387" height="863" alt="Zrzut ekranu 2025-11-22 130422" src="https://github.com/user-attachments/assets/39b0ae9e-e90c-46e5-b379-6bb92a24ef16" />
+<p align="center"> <img src="https://github.com/user-attachments/assets/874de552-db4d-4507-861f-5a4b215cfc4a" width="600" />
+<p align="center"> <img src="https://github.com/user-attachments/assets/8e637ee3-122d-422d-898a-661f50e5e587" width="650" />
+<p align="center"> <img src="https://github.com/user-attachments/assets/39b0ae9e-e90c-46e5-b379-6bb92a24ef16" width="650" />
 
 3️⃣ Feedback Module
 
@@ -96,7 +98,7 @@ After 5 failed attempts → account is locked for configurable time
 MyAuthFailureListener intercepts failed logins and triggers
 handleFailedLogin() in the service.
 
-<img width="1757" height="46" alt="Zrzut ekranu 2025-11-24 121547" src="https://github.com/user-attachments/assets/140f25b2-bbd7-415b-b907-955b79c9c8c6" />
+<p align="center"> <img src="https://github.com/user-attachments/assets/140f25b2-bbd7-415b-b907-955b79c9c8c6" width="650" />
 
 📍 Summary
 
@@ -123,4 +125,4 @@ Dockerized micro-stack
 
                                                            docker-compose up --build
 
-<img width="1028" height="628" alt="Zrzut ekranu 2025-11-24 125534" src="https://github.com/user-attachments/assets/97db2420-9303-4447-941e-c471e56c740b" />
+<p align="center"> <img src="https://github.com/user-attachments/assets/97db2420-9303-4447-941e-c471e56c740b" width="650" />
