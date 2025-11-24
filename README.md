@@ -44,7 +44,7 @@ Liquibase initializes base dataset.
 
 Key classes: ImportService | ImportStatusFacade |PersonService
 
-<img width="1398" height="802" alt="import" src="https://github.com/user-attachments/assets/264a46b2-54a8-4d33-8c76-12c67b1b122c" />
+<p align="center"> <img src="https://github.com/user-attachments/assets/264a46b2-54a8-4d33-8c76-12c67b1b122c" width="650" />
 
 2️⃣ Appointment Module
 
@@ -59,8 +59,8 @@ Two Elasticsearch indices: appointments (current state) | appointments-history (
 Key classes: AppointmentService | ElasticsearchIndexer | AppointmentEvent record
 
 <p align="center"> <img src="https://github.com/user-attachments/assets/874de552-db4d-4507-861f-5a4b215cfc4a" width="600" />
-<p align="center"> <img src="https://github.com/user-attachments/assets/8e637ee3-122d-422d-898a-661f50e5e587" width="650" />
-<p align="center"> <img src="https://github.com/user-attachments/assets/39b0ae9e-e90c-46e5-b379-6bb92a24ef16" width="650" />
+<p align="center"> <img src="https://github.com/user-attachments/assets/8e637ee3-122d-422d-898a-661f50e5e587" width="600" />
+<p align="center"> <img src="https://github.com/user-attachments/assets/39b0ae9e-e90c-46e5-b379-6bb92a24ef16" width="600" />
 
 3️⃣ Feedback Module
 
