@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:bookelle-db-in-mem-tests
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: false
+  liquibase:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+eureka:
+  client:
+    enabled: false
+
+user:
+  lock:
+    duration:
+      minutes: 10
+
+async:
+  people-import:
+    core-pool-size: 1
+    max-pool-size: 1
+    queue-capacity: 100
+    thread-name-prefix: PeopleImport-
+
+import:
+  max:
+    active: 10
+
+kafka:
+  listeners:
+    enabled: false

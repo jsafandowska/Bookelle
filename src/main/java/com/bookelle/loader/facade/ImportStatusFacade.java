@@ -13,8 +13,6 @@ import com.bookelle.loader.model.ImportStatus;
 import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
-import java.util.concurrent.locks.Condition;
-import java.util.concurrent.locks.ReentrantLock;
 
 
 @Service
@@ -24,8 +22,6 @@ public class ImportStatusFacade {
 
     private final ImportStatusRepository importStatusRepository;
     private final RedissonClient redissonClient;
-    private final ReentrantLock localLock = new ReentrantLock();
-    private final Condition importFinished = localLock.newCondition();
 
 
     public Optional<ImportStatus> findById(int id) {
